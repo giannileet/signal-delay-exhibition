@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Delay: Images in Transit — RISD Beach, Nov 20–22</title>
+<meta name="description" content="An outdoor night exhibition of fourteen Voyager images, spaced across RISD Beach by the time their signals took to reach Earth. Voyager 1 is now one light-day from home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Space+Grotesk:wght@400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'WonderType';src:url('fonts/WonderType-Regular.otf') format('opentype');font-display:swap}
+:root{--night:#0B0D12;--star:#EDEAE3;--sig:#FF6A3D;--gray:#6E757C;--line:rgba(237,234,227,.18);--pad:clamp(20px,6.67vw,96px);--mono:'Space Mono',ui-monospace,monospace;--serif:'Newsreader',Georgia,serif;--wonder:'WonderType','Space Mono',monospace;--grot:'Space Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--night);color:var(--star);font-family:var(--serif);font-weight:300;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.eyebrow{font:clamp(20px,1.8vw,26px)/1.2 var(--grot);letter-spacing:.06em;text-transform:uppercase;color:var(--star);margin:0 0 20px}
+.stamp{font:13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sig);margin:-8px 0 0;min-height:1.4em}
+.wrap{padding:0 var(--pad);max-width:1440px;margin:0 auto}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(11,13,18,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{font:28px/1 var(--wonder);text-decoration:none;letter-spacing:.01em}
+nav ul{display:flex;gap:clamp(16px,3vw,48px);list-style:none;margin:0;padding:0}
+nav ul a{font:13px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;position:relative}
+nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--sig);transition:right .35s}
+nav ul a:hover::after,nav ul a:focus-visible::after{right:0}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px;align-items:start;padding-top:120px;padding-bottom:120px;min-height:calc(100vh - 76px)}
+.hero h1{margin:0;font:clamp(72px,11.7vw,168px)/.92 var(--wonder);letter-spacing:.01em}
+.lockup{display:inline-block}
+.rule{display:flex;align-items:center;width:100%;height:12px;margin:22px 0 14px}
+.rule i{flex:none;display:block}
+.rule .dot{width:7px;height:7px;border-radius:50%;background:var(--star)}
+.rule .solid{width:28%;height:2px;background:var(--star)}
+.rule .dash{flex:1;height:2px;margin:0 6px;background:repeating-linear-gradient(90deg,var(--sig) 0 6px,transparent 6px 12px)}
+.rule .end{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--sig)}
+.hero .sub{margin:0;font:clamp(18px,2.2vw,32px)/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--star)}
+.hero .when{font:clamp(17px,1.5vw,22px)/1.45 var(--grot);color:var(--star);margin:20px 0 56px}
+#heroDots{width:100%;aspect-ratio:846/850;max-width:520px;display:block}
+/* milestone */
+#milestone{height:300vh;position:relative}
+.pin{position:sticky;top:76px;height:calc(100vh - 76px);display:flex;flex-direction:column;justify-content:center;padding-top:24px;padding-bottom:24px}
+.counter{font:700 min(15.3vw,22vh,220px)/1 var(--mono);color:var(--sig);letter-spacing:.02em;margin:12px 0 36px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mile-row{display:grid;grid-template-columns:minmax(0,560px) minmax(0,600px);justify-content:space-between;gap:40px}
+.mile-row h2{margin:0;font:clamp(34px,3.9vw,56px)/1.12 var(--wonder)}
+.mile-row p{margin:0;font-size:22px;line-height:1.6}
+#tl{width:100%;height:auto;display:block;margin:clamp(24px,6vh,72px) 0 0;overflow:visible}
+.cta{display:inline-block;min-width:min(100%,312px);text-decoration:none}
+.cta small{display:block;font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin-bottom:10px}
+.cta span{font:24px/1.3 var(--grot);color:var(--sig)}
+.cta span em{font-style:normal;color:var(--star)}
+.cta span::after{content:" →";color:var(--star);display:inline-block;transition:transform .3s}
+.cta:hover span::after{transform:translateX(6px)}
+/* about */
+#about{padding-top:24px;padding-bottom:112px}
+#about>div{max-width:860px}#about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(32px,5vw,96px);row-gap:clamp(48px,6vw,96px);align-items:start}#about .fig{display:block;width:100%;height:auto}#about .fig1{max-width:560px;justify-self:end}#about .fig2{grid-column:1/-1}@media(max-width:900px){#about{grid-template-columns:1fr}#about .fig1{justify-self:start}}
+#about p:not(.eyebrow){margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.55}
+/* map */
+#map{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px;align-items:center;padding-top:130px;padding-bottom:110px}
+#map .lede{margin:0 0 44px;font-size:20px;line-height:1.55}
+.stations{list-style:none;margin:0;padding:0;font:13px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;display:grid;gap:5px}
+.stations li{display:flex;align-items:center;gap:12px}
+.stations .num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--star);color:var(--night);font:700 12px/24px var(--mono);letter-spacing:0;text-align:center}
+.stations .num.now{background:none;color:var(--sig);border:1.5px solid var(--sig);line-height:21px}
+.stations .num.up{background:none;color:var(--sig);border:1.5px dashed var(--sig);line-height:21px}
+.stations span.d{color:var(--sig);margin-left:-.2em}
+#mapsvg{width:100%;height:auto;display:block}
+/* visit */
+#visit{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding-top:112px;padding-bottom:96px}
+#visit dt{font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+#visit dd{margin:0;font:22px/1.4 var(--grot)}
+#visit a{color:var(--sig);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
+#visit a:hover{border-color:var(--sig)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:32px;padding-bottom:32px;font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+footer .credit{color:var(--gray)}footer a{color:var(--sig);text-decoration:none}
+/* motion */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.hero h1 .ln{display:block;opacity:0;transform:translateY(.25em);animation:rise 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 .ln:nth-child(2){animation-delay:.15s}.hero .sub,.rule{opacity:0;animation:rise 1s .4s forwards}.hero .when{opacity:0;animation:rise 1s .6s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.map-el{opacity:0;transition:opacity .5s}.map-el.in{opacity:1}
+@media (max-width:900px){
+ .hero,.mile-row,#map{grid-template-columns:1fr}
+ #visit{grid-template-columns:1fr 1fr}
+ nav ul{gap:14px}nav ul a{font-size:11px}
+}
+@media (max-width:600px){nav{position:static}nav .wrap{flex-direction:column;align-items:flex-start;height:auto;gap:14px;padding-top:18px;padding-bottom:18px}nav ul{flex-direction:column;gap:10px}nav ul a{font-size:13px}#milestone .pin,.pin{top:0!important;height:100vh!important}#tl{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.hero h1 .ln,.hero .sub,.rule,.hero .when,.map-el{opacity:1;transform:none;animation:none;transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+ <a class="brand" href="#top">SIGNAL DELAY</a>
+ <ul><li><a href="#milestone">Milestone</a></li><li><a href="#about">About</a></li><li><a href="#map">Map</a></li><li><a href="#visit">Visit</a></li></ul>
+</div></nav>
+
+<main id="top">
+<section class="wrap hero" aria-label="Signal Delay: Images in Transit">
+ <div>
+  <div class="lockup">
+   <h1><span class="ln">SIGNAL</span><span class="ln">DELAY</span></h1>
+   <span class="rule" aria-hidden="true"><i class="dot"></i><i class="solid"></i><i class="dash"></i><i class="end"></i></span>
+   <p class="sub">Images in Transit</p>
+  </div>
+ </div>
+ <div>
+  <p class="when">RISD Beach, Providence, RI<br><span style="color:var(--sig)">Nov 20–22, 2026</span><br>Nightly from after dark to sunrise</p>
+  <svg id="heroDots" viewBox="0 0 846 850" aria-hidden="true"></svg>
+ </div>
+</section>
+
+<section id="milestone" aria-labelledby="mileH"><div class="wrap pin">
+ <p class="eyebrow">One-way light time from Earth</p>
+ <p class="stamp" id="asof"></p>
+ <div class="counter" id="counter" aria-label="One-way light time to Voyager 1">24:00:00</div>
+ <div class="mile-row">
+  <h2 id="mileH" class="reveal">Voyager 1 is now one light-day from home.</h2>
+  <p class="reveal">On November 18, 2026, Voyager 1 became the first human-made object a full day of light away from Earth: 16.1 billion miles. A command sent today arrives tomorrow, and its answer the day after. Only two of its ten instruments are still on, but it is still talking to us.</p>
+ </div>
+ <svg id="tl" viewBox="0 0 1248 150" role="img" aria-label="Voyager 1’s journey in light-time, from Earth at 0 hours to one light-day at 24 hours, passing the fourteen images between 39 seconds and 5 hours 37 minutes. It advances as you scroll."></svg>
+</div></section>
+<section class="wrap" id="about" aria-labelledby="aboutH">
+ <div class="reveal">
+  <p class="eyebrow" id="aboutH">About</p>
+  <p>When you look into the night sky, you see the stars as they were when their light began its journey toward Earth. That light may have traveled for years, centuries, or millennia before reaching your eyes. <em>Signal Delay: Images in Transit</em> applies that idea to fourteen images from NASA’s Voyager probes, arranged by the time their signals took to reach Earth. Each is labeled with its signal travel time, from 39 seconds to five and a half hours. The last image is what you can see above you.</p>
+ </div>
+  <img class="fig fig1 reveal" src="img/fig-trajectory.svg" alt="Fig. 1, Voyager probes trajectory: the paths of Voyager 1 and Voyager 2 from Earth past Jupiter, Saturn, Uranus and Neptune, with image stations 01 to 14 marked where each picture was taken.">
+  <img class="fig fig2 reveal" src="img/fig-signal-delay.svg" alt="Fig. 2, one-way signal delay from Earth: stations 01 to 14 on a line from Earth, with a dashed line continuing to Voyager 1 today at 24 hours.">
+</section>
+
+
+<section class="wrap" id="map" aria-labelledby="mapH">
+ <div class="reveal">
+  <h2 class="eyebrow" id="mapH">Map · RISD Beach</h2>
+  <p class="lede">Stations are spaced by each image’s signal delay. The long walk between 14 and 15 is how far Voyager 1 has traveled since its last picture. The walk ends on the open lawn, under the sky.</p>
+  <ol class="stations" id="stations"></ol>
+ </div>
+ <div><svg id="mapsvg" role="img" aria-labelledby="mapTitle" viewBox="80 84 540 540" width="540" height="540" fill="none" xmlns="http://www.w3.org/2000/svg"><title id="mapTitle">Map of RISD Beach. Stations sit along the walk at distances proportional to each image’s signal delay; one light-day, Voyager 1 today, is the far end of the walk.</title>
+<path class="m-static" d="M124.269 149.143L347.953 130.254L526.901 343.003L596.491 347.974V590.547L278.363 596.512L213.743 377.798L124.269 149.143Z" fill="#EDEAE3" fill-opacity="0.05" stroke-width="1.5" stroke="#EDEAE3" stroke-opacity="0.6" vector-effect="non-scaling-stroke"/>
+<circle class="m-static" cx="370.3" cy="348" r="16.9" stroke-width="1.5" stroke="#EDEAE3" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/>
+<text class="m-static" x="97" y="104.5" fill="#EDEAE3" opacity=".7" font-family="Space Mono" font-size="12" letter-spacing=".08em">ANGELL ST</text>
+<text class="m-static" x="393" y="356.5" fill="#EDEAE3" opacity=".6" font-family="Space Mono" font-size="12" letter-spacing=".08em">THE WHALE</text>
+<g id="mapRoute"></g><g id="mapStations"></g>
+</svg>
+</div>
+</section>
+
+
+<section class="wrap" id="visit" aria-label="Visit">
+ <dl class="reveal" style="display:contents">
+  <div><dt>Where</dt><dd>RISD Beach,<br>Providence, RI</dd></div>
+  <div><dt>When</dt><dd><span style="color:var(--sig)">Nov 20–22, 2026</span><br>Nightly from<br>6:00 PM to sunrise</dd></div>
+  <div><dt>Admission</dt><dd>Free · Outdoors</dd></div>
+  <div><dt>Web experience</dt><dd><a href="https://claude.ai/artifact/3D32f3T8oFsy4HDq8qfdGn" target="_blank" rel="noopener">signaldelay.com</a></dd></div>
+ </dl>
+</section>
+</main>
+<footer><div class="wrap"><span class="credit">Images: NASA/JPL-Caltech · Voyager Imaging Science Subsystem</span><a href="https://claude.ai/artifact/3D32f3T8oFsy4HDq8qfdGn" target="_blank" rel="noopener">signaldelay.exhibit.com</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e;};
+const ST=[['Earth and Moon','39 sec',39],['Callisto','33 min 16 sec',1996],['Jupiter','33–34 min',2010],['Jupiter, Io, and Europa','35 min',2100],['Jupiter','37 min',2220],['Jupiter and its rings','52 min',3120],['Saturn','1 hour 19 min',4740],['Saturn’s rings','1 hour 25 min',5100],['Titan','1 hour 25 min',5100],['Saturn','1 hour 25 min',5100],['Titan','1 hour 27 min',5220],['Uranus','2 hours 45 min',9900],['Neptune','4 hours 5 min',14700],['Earth','5 hours 37 min',20220],['Voyager 1, today','24 hours'],['Look up','2.5 million years']];
+$('stations').innerHTML=ST.map((s,i)=>`<li><b class="num${i===14?' now':i===15?' up':''}">${i+1}</b>${s[0]}<span class="d">${s[1]}</span></li>`).join('');
+
+
+/* scroll reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(n=>io.observe(n));
+
+/* hero: the dot grid fills in, dot by dot, like a signal arriving */
+const GRID=[[0.00273,0.00775],[0.09545,0.00272],[0.18564,0.00272],[0.27582,0.00272],[0.36601,0.00272],[0.45618,0.00272],[0.54636,0.00272],[0.63655,0.00272],[0.72673,0.00272],[0.81691,0.00272],[0.90709,0.00272],[0.99727,0.00272],[0.04175,0.04186],[0.13281,0.04186],[0.22387,0.04186],[0.31493,0.04186],[0.40599,0.04186],[0.49705,0.04186],[0.58810,0.04186],[0.67916,0.04186],[0.77022,0.04186],[0.86128,0.04186],[0.95234,0.04186],[0.00273,0.09749],[0.99263,0.09846],[0.04175,0.13321],[0.13281,0.13321],[0.22387,0.13321],[0.31493,0.13321],[0.40599,0.13321],[0.49705,0.13321],[0.58810,0.13321],[0.67916,0.13321],[0.77022,0.13321],[0.86128,0.13321],[0.95234,0.13321],[0.00273,0.18724],[0.99263,0.18820],[0.04175,0.22456],[0.13281,0.22456],[0.22387,0.22456],[0.31493,0.22456],[0.40599,0.22456],[0.49705,0.22456],[0.58810,0.22456],[0.67916,0.22456],[0.77022,0.22456],[0.86128,0.22456],[0.95234,0.22456],[0.00273,0.27697],[0.99263,0.27795],[0.04175,0.31592],[0.13281,0.31592],[0.22387,0.31592],[0.31493,0.31592],[0.40599,0.31592],[0.49705,0.31592],[0.58810,0.31592],[0.67916,0.31592],[0.77022,0.31592],[0.86128,0.31592],[0.95234,0.31592],[0.00273,0.36672],[0.99263,0.36769],[0.04175,0.40727],[0.13281,0.40727],[0.22387,0.40727],[0.31493,0.40727],[0.40599,0.40727],[0.49705,0.40727],[0.58810,0.40727],[0.67916,0.40727],[0.77022,0.40727],[0.86128,0.40727],[0.95234,0.40727],[0.00273,0.45647],[0.99263,0.45743],[0.04175,0.49863],[0.13281,0.49863],[0.22387,0.49863],[0.31493,0.49863],[0.40599,0.49863],[0.49705,0.49863],[0.58810,0.49863],[0.67916,0.49863],[0.77022,0.49863],[0.86128,0.49863],[0.95234,0.49863],[0.00273,0.54621],[0.99263,0.54718],[0.04175,0.58998],[0.13281,0.58998],[0.22387,0.58998],[0.31493,0.58998],[0.40599,0.58998],[0.49705,0.58998],[0.58810,0.58998],[0.67916,0.58998],[0.77022,0.58998],[0.86128,0.58998],[0.95234,0.58998],[0.00273,0.63596],[0.99263,0.63692],[0.04175,0.68133],[0.13281,0.68133],[0.22387,0.68133],[0.31493,0.68133],[0.40599,0.68133],[0.49705,0.68133],[0.58810,0.68133],[0.67916,0.68133],[0.77022,0.68133],[0.86128,0.68133],[0.95234,0.68133],[0.00273,0.72571],[0.99263,0.72667],[0.04175,0.77269],[0.13281,0.77269],[0.22387,0.77269],[0.31493,0.77269],[0.40599,0.77269],[0.49705,0.77269],[0.58810,0.77269],[0.67916,0.77269],[0.77022,0.77269],[0.86128,0.77269],[0.95234,0.77269],[0.00273,0.81544],[0.99263,0.81642],[0.04175,0.86405],[0.13281,0.86405],[0.22387,0.86405],[0.31493,0.86405],[0.40599,0.86405],[0.49705,0.86405],[0.58810,0.86405],[0.67916,0.86405],[0.77022,0.86405],[0.86128,0.86405],[0.95234,0.86405],[0.00273,0.90519],[0.99263,0.90615],[0.04175,0.95539],[0.13281,0.95539],[0.22387,0.95539],[0.31493,0.95539],[0.40599,0.95539],[0.49705,0.95539],[0.58810,0.95539],[0.67916,0.95539],[0.77022,0.95539],[0.86128,0.95539],[0.95234,0.95539],[0.00527,0.99728],[0.09545,0.99728],[0.18564,0.99728],[0.27582,0.99728],[0.36601,0.99728],[0.45618,0.99728],[0.54636,0.99728],[0.63655,0.99728],[0.72673,0.99728],[0.81691,0.99728],[0.90709,0.99728],[0.99263,0.99590]];
+const hd=$('heroDots'),dots=GRID.map(([x,y])=>el('circle',{cx:8+x*830,cy:8+y*834,r:3.2,fill:'#EDEAE3',opacity:.18},hd));
+let hi=0;function heroTick(){if(hi<dots.length){if(hi>0)dots[hi-1].setAttribute('fill','#EDEAE3');dots[hi].setAttribute('opacity',.95);dots[hi].setAttribute('fill','#FF6A3D');hi++;setTimeout(heroTick,38);}
+ else{dots[hi-1].setAttribute('fill','#EDEAE3');setTimeout(()=>{dots.forEach(d=>d.setAttribute('opacity',.18));hi=0;heroTick();},2600);}}
+if(reduce)dots.forEach(d=>d.setAttribute('opacity',.95));else setTimeout(heroTick,900);
+
+/* Voyager 1's light-time, driven by scroll: Earth at the top of the section, one light-day (plus today's drift) at the bottom.
+   It recedes about 17 km/s, roughly 4.9 light-seconds a day after Nov 18, 2026. */
+const T0=Date.UTC(2026,10,18,10,16,7),RATE=17/299792.458,live=()=>86400+Math.max(0,(Date.now()-T0)/1000)*RATE;
+const hms=s=>[s/3600|0,(s%3600)/60|0,s%60|0].map(n=>String(n).padStart(2,'0')).join(':');
+const tl=$('tl'),x0=12,x1=1236,Y=70,DAY=86400,X=t=>x0+Math.min(t,DAY)/DAY*(x1-x0),D=ST.slice(0,14).map(s=>s[2]),G='#6E757C',O='#FF6A3D',C='#EDEAE3';
+const L=X(D[13]);
+el('line',{x1:x0,y1:Y,x2:L,y2:Y,stroke:G,'stroke-width':2},tl);
+el('line',{x1:L+8,y1:Y,x2:x1-8,y2:Y,stroke:G,'stroke-width':2,'stroke-dasharray':'7 7'},tl);
+const goal=el('circle',{cx:x1,cy:Y,r:6,fill:'none',stroke:G,'stroke-width':1.5},tl),goalDot=el('circle',{cx:x1,cy:Y,r:1.8,fill:G},tl);
+const trail=el('line',{x1:x0,y1:Y,x2:x0,y2:Y,stroke:O,'stroke-width':3},tl);
+const dotEls=D.map(d=>el('circle',{cx:X(d),cy:Y,r:4.5,fill:G},tl));
+const probe=el('g',{},tl);el('circle',{cx:0,cy:Y,r:9,fill:'none',stroke:O,'stroke-width':1.5},probe);el('circle',{cx:0,cy:Y,r:4,fill:O},probe);
+const A=[[[0,0],'01'],[[1,4],'02–05'],[[5,5],'06'],[[6,6],'07'],[[7,10],'08–11'],[[11,11],'12'],[[12,12],'13'],[[13,13],'14']];
+const txt=(s,x,y,anchor)=>{const t=el('text',{x,y,fill:G,'font-family':'Space Mono','font-size':13,'letter-spacing':'.04em','text-anchor':anchor||'middle'},tl);t.textContent=s;return t;};
+const labels=[],rights=[];
+for(const[[a,b],s]of A){const cx=(X(D[a])+X(D[b]))/2,w=s.length*8.2,left=cx-w/2;let tier=0;while(rights[tier]!==undefined&&left<rights[tier]+5)tier++;rights[tier]=left+w;
+ const yy=Y-16-tier*18;let lead=null;if(tier)lead=el('line',{x1:cx,y1:Y-10,x2:cx,y2:yy+4,stroke:G,'stroke-width':1},tl);labels.push({t:D[b],el:txt(s,cx,yy),lead});}
+const hours=[];
+for(let h=0;h<=24;h+=4){const xx=X(h*3600);el('line',{x1:xx,y1:Y+11,x2:xx,y2:Y+17,stroke:G},tl);
+ if(h===0){hours.push([0,txt('0 HOURS',x0,Y+35,'start'),txt('EARTH',x0,Y+54,'start')]);}
+ else if(h===24){hours.push([DAY,txt('24 HOURS',x1+6,Y+35,'end'),txt('VOYAGER 1 TODAY',x1+6,Y+54,'end')]);}
+ else hours.push([h*3600,txt(h+' HOURS',xx,Y+35)]);}
+const sec=$('milestone');let lastLt=-1;
+function update(){
+ const r=sec.getBoundingClientRect(),NH=matchMedia('(max-width:600px)').matches?0:76,span=sec.offsetHeight-innerHeight+NH,p=Math.min(1,Math.max(0,(NH-r.top)/Math.max(1,span))),ease=p*p*(3-2*p);
+ const lt=p>=1?live():ease*DAY,xv=X(lt);
+ $('counter').textContent=hms(lt);
+ $('asof').textContent=p>=1?'As of '+new Date().toISOString().slice(0,10)+' · '+new Date().toISOString().slice(11,19)+' UTC · live estimate':'';
+ if(Math.abs(lt-lastLt)<.5&&p<1)return;lastLt=lt;
+ trail.setAttribute('x2',xv);probe.setAttribute('transform',`translate(${xv},0)`);
+ dotEls.forEach((d,j)=>d.setAttribute('fill',D[j]<=lt?O:G));
+ labels.forEach(l=>{const on=l.t<=lt;l.el.setAttribute('fill',on?O:G);if(l.lead)l.lead.setAttribute('stroke',on?O:G);});
+ hours.forEach(([t,h,place])=>{h.setAttribute('fill',t<=lt?O:G);if(place)place.setAttribute('fill',t<=lt?C:G);});
+ const end=lt>=DAY-1;goal.setAttribute('stroke',end?O:G);goalDot.setAttribute('fill',end?O:G);}
+let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{update();ticking=false;});}},{passive:true});
+addEventListener('resize',update);setInterval(()=>{if(lastLt>=DAY)update();},1000);update();
+
+/* map: the walk is drawn to the same scale as the timeline. Earth is the entrance, one light-day (Voyager 1 today) is the far end;
+   images 1–14 are spaced in proportion to their delays; 15 is simply the far end. 16, Look up, waits on the open lawn. */
+/* map: the walk is drawn to the same scale as the timeline. Earth is the entrance, one light-day (Voyager 1 today) is the far end;
+   images 1–14 are spaced in proportion to their delays; 15 is simply the far end. 16, Look up, waits on the open lawn.
+   Badges and type keep a fixed on-screen size, so the bigger the map is drawn, the more of the true gaps show. */
+const m=document.getElementById('mapsvg'),VB=540;let mapShown=false,mapW=0;
+function drawMap(){
+ const w=m.getBoundingClientRect().width;if(!w||Math.abs(w-mapW)<2)return;mapW=w;const k=VB/w; // map units per screen pixel
+ m.querySelectorAll('text.m-static').forEach(t=>t.setAttribute('font-size',12*k));
+ const R=[[290,562],[572,562],[572,378],[502,343],[340,152],[150,168],[225,372],[318,430]];
+ const seg=[],tot=R.slice(1).reduce((t,p,i)=>{const d=Math.hypot(p[0]-R[i][0],p[1]-R[i][1]);seg.push(d);return t+d;},0);
+ const at=f=>{let d=f*tot;for(let i=0;i<seg.length;i++){if(d<=seg[i]||i===seg.length-1){const u=Math.min(1,d/seg[i]),a=R[i],b=R[i+1];return{x:a[0]+(b[0]-a[0])*u,y:a[1]+(b[1]-a[1])*u};}d-=seg[i];}};
+ const route=$('mapRoute'),st=$('mapStations');route.innerHTML='';st.innerHTML='';const f14=0.4,cut=at(f14); // images 1–14 share the first 40% of the walk, in proportion to each other; 15 waits at the far end
+ // solid from Earth to the last image, dashed on to one light-day, like the timeline
+ let solid=`M${R[0]}`,acc=0;for(let i=0;i<seg.length;i++){if(acc+seg[i]>=f14*tot){solid+=` L${cut.x},${cut.y}`;break;}solid+=` L${R[i+1]}`;acc+=seg[i];}
+ let dash=`M${cut.x},${cut.y}`;acc=0;for(let i=0;i<seg.length;i++){acc+=seg[i];if(acc>f14*tot)dash+=` L${R[i+1]}`;}
+ el('path',{d:solid,stroke:'#FF6A3D','stroke-width':2.5*k,'stroke-linecap':'round','stroke-linejoin':'round'},route);
+ el('path',{d:dash,stroke:'#FF6A3D','stroke-width':2.5*k,'stroke-linecap':'round','stroke-dasharray':`${1*k} ${7*k}`},route);
+ const earth=el('g',{},st);el('circle',{cx:R[0][0],cy:R[0][1],r:8*k,fill:'#0B0D12',stroke:'#FF6A3D','stroke-width':2*k},earth);
+ const lab=el('text',{x:R[0][0],y:R[0][1]+26*k,fill:'#FF6A3D','font-family':'Space Mono','font-size':12*k,'letter-spacing':'.08em','text-anchor':'middle'},earth);lab.textContent='EARTH';
+ // badges sit on the walk, in order and close to scale: each keeps its delay position unless that would overlap the one before
+ const delays=ST.map(s=>s[2]).slice(0,14).concat([86400]);
+ const badge=(x,y,n,now)=>{const g=el('g',{},st);el('circle',{cx:x,cy:y,r:12*k,fill:now?'#0B0D12':'#EDEAE3',stroke:now?'#FF6A3D':'none','stroke-width':2*k},g);
+  const t=el('text',{x,y:y+4.3*k,fill:now?'#FF6A3D':'#0B0D12','font-family':'Space Mono','font-size':12*k,'font-weight':700,'text-anchor':'middle'},g);t.textContent=n;};
+ // stations that land on top of each other form a small stack, as on the printed map: first row on the path, the rest above it
+ const pos=delays.slice(0,14).map(d=>Math.max(20*k,d/20220*f14*tot)),groups=[];
+ pos.forEach((p,i)=>{const g=groups[groups.length-1];if(g&&p-pos[g[g.length-1]]<26*k)g.push(i);else groups.push([i]);});
+ for(const g of groups){const n=g.length,cols=n<=2?n:n<=4?2:3,mid=g.reduce((t,i)=>t+pos[i],0)/n;
+  g.forEach((i,j)=>{const c=j%cols,r=Math.floor(j/cols),sd=mid+(c-(cols-1)/2)*26*k,p=at(sd/tot);badge(p.x,p.y-r*26*k,i+1,false);});}
+ const pe=at(1);badge(pe.x,pe.y,15,true);
+ const lu=el('g',{},st);el('circle',{cx:300,cy:280,r:29*k,stroke:'#FF6A3D','stroke-width':2*k,'stroke-dasharray':`${6*k} ${4*k}`},lu);
+ const t16=el('text',{x:300,y:280+4.3*k,fill:'#FF6A3D','font-family':'Space Mono','font-size':12*k,'font-weight':700,'text-anchor':'middle'},lu);t16.textContent='16';
+ const l16=el('text',{x:300,y:280+50*k,fill:'#FF6A3D','font-family':'Space Mono','font-size':12*k,'letter-spacing':'.08em','text-anchor':'middle'},lu);l16.textContent='LOOK UP';
+ if(mapShown)m.querySelectorAll('#mapRoute > *, #mapStations > *').forEach(p=>p.classList.add('map-el','in'));}
+drawMap();addEventListener('resize',()=>{clearTimeout(drawMap.t);drawMap.t=setTimeout(drawMap,150);});
+/* map: path and stations appear in order when the map scrolls into view */
+if(!reduce){const parts=[...m.querySelectorAll('.m-static, #mapRoute > *, #mapStations > *')];parts.forEach(p=>p.classList.add('map-el'));
+ new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){const now=[...m.querySelectorAll('.m-static, #mapRoute > *, #mapStations > *')];now.forEach((p,i)=>setTimeout(()=>p.classList.add('in'),120+i*60));mapShown=true;ob.disconnect();}},{threshold:.2}).observe(m);}
+else mapShown=true;
+}
+</script>
+</body>
+</html>
